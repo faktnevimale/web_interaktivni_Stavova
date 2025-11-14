@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktivní web</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<!-- Navigace -->
+<nav>
+    <ul>
+        <li><a href="#intro">Úvod</a></li>
+        <li><a href="#about">O mně</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <button id="themeToggle">🌓</button>
+</nav>
+
+<!-- Úvod -->
+<section id="intro" class="section fade-in">
+    <h1>Vítejte na mém webu</h1>
+    <p>Toto je web vytvořený jako ukázka HTML, CSS a jQuery.</p>
+</section>
+
+<!-- O mně -->
+<section id="about" class="section fade-in">
+    <h2>O mně</h2>
+    <img src="https://i.pinimg.com/736x/c8/82/ae/c882ae15dbb9175bd292a427a1467f40.jpg" alt="Moje fotografie" class="profile-img">
+    <p class="about-text">
+        Jmenuji se Barbora Šťávová a toto je můj první komplexnější webový projekt.
+    </p>
+    <button id="showMoreBtn">Více informací</button>
+    <div id="moreInfo" class="hidden">
+        <p>
+            Baví mě programování, tvorba webů a digitální grafika.
+            Ráda se učím nové technologie a zlepšuji své dovednosti.
+        </p>
+        <h3>Dovednosti</h3>
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript / jQuery</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio" class="section fade-in">
+    <h2>Portfolio</h2>
+    <input type="text" id="filterInput" placeholder="Filtrovat projekty...">
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <div class="portfolio-img-wrapper">
+                <img src="images/web.png" alt="Webová aplikace" class="zoom-img">
+            </div>
+            <div class="portfolio-content">
+                <h3>Webová aplikace</h3>
+                <p>Jednoduchý web vytvořený v HTML a CSS.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="portfolio-img-wrapper">
+                <img src="https://marketplace.canva.com/EAF0xbP1Mrk/1/0/1143w/canva-pink-white-simple-birthday-party-poster-Z81fxhlS_YQ.jpg" alt="Grafický návrh" class="zoom-img">
+            </div>
+            <div class="portfolio-content">
+                <h3>Grafický návrh</h3>
+                <p>Návrh plakátu vytvořený v Canvě.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kontaktní formulář -->
+<section id="contact" class="section fade-in">
+    <h2>Kontaktujte mě</h2>
+    <form id="contactForm">
+        <label for="name">Jméno:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Zpráva:</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit">Odeslat</button>
+    </form>
+    <p id="formMessage"></p>
+</section>
+
+<!-- Tlačítko nahoru -->
+<button id="toTop">⬆</button>
+
+<!-- Lightbox -->
+<div id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>
+    <p>&copy; 2025 Můj web | <strong>Barbora Šťávová</strong></p>
+</footer>
+
+<!-- Script -->
+<script src="script.js"></script>
+</body>
+</html>
