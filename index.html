@@ -9,22 +9,22 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-
-
-    <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 
 <!-- Navigace -->
-<nav>
-    <ul>
-        <li><a href="#intro">Úvod</a></li>
-        <li><a href="#about">O mně</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#contact">Kontakt</a></li>
-    </ul>
-    <button id="themeToggle">🌓</button>
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="logo">BŠ</div>
+        <ul class="menu">
+            <li><a href="#intro">Úvod</a></li>
+            <li><a href="#about">O mně</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-btn">🌓</button>
+    </div>
 </nav>
 
 <!-- Úvod -->
@@ -36,9 +36,9 @@
 <!-- O mně -->
 <section id="about" class="section fade-in">
     <h2>O mně</h2>
-    <img src="https://i.pinimg.com/736x/c8/82/ae/c882ae15dbb9175bd292a427a1467f40.jpg" alt="Moje fotografie" class="profile-img">
+    <img src="https://wallpapers.com/images/hd/simple-pink-0kwjob05hnd9r5re.jpg" alt="Moje fotografie" class="profile-img">
     <p class="about-text">
-        Jmenuji se Barbora Šťávová a toto je můj první komplexnější webový projekt.
+        Jmenuji se Barbora a jsem studentka IT.
     </p>
     <button id="showMoreBtn">Více informací</button>
     <div id="moreInfo" class="hidden">
@@ -50,7 +50,7 @@
         <ul>
             <li>HTML5</li>
             <li>CSS3</li>
-            <li>JavaScript / jQuery</li>
+            <li>JavaScript</li>
         </ul>
     </div>
 </section>

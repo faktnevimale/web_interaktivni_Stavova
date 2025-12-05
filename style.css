@@ -1,49 +1,87 @@
-/* Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* RESET ZÁKLADNÍCH STYLŮ
+   Odstraní výchozí okraje, paddingy a sjednotí výpočet velikostí.*/
+   * {
+    margin: 0;            /* odstraňuje výchozí venkovní odsazení */
+    padding: 0;           /* odstraňuje vnitřní odsazení */
+    box-sizing: border-box; /* velikost prvku počítá i border a padding */
 }
 
+/* BARVY PRO SVĚTLÝ REŽIM – používáme CSS proměnné (variables)
+   Snadná změna barvy kdekoliv v kódu.*/
 :root {
-    --bg: #fff0f7;
-    --text: #3a3a3a;
-    --accent: #ff4fa3;
-    --accent-dark: #d63c86;
-    --box-bg: white;
+    --bg: #ffe3f0;        /* hlavní barva pozadí */
+    --text: #3a3a3a;      /* barva textu */
+    --accent: #ff4fa3;    /* zvýrazňující barva */
+    --accent-dark: #d53088;
+    --box-bg: white;      /* pozadí boxů, karet, formulářů */
 }
 
+/* TMAvý režim – změníme celé barevné schéma přepnutím třídy body.dark */
 body.dark {
     --bg: #2b1f28;
-    --text: #f7ddec;
-    --accent: #ff7cc5;
-    --accent-dark: #e065a7;
+    --text: #ffc1e5;
+    --accent: #b02571;
+    --accent-dark: #861451;
     --box-bg: #3a2b36;
 }
 
+/* GLOBÁLNÍ NASTAVENÍ TĚLA STRÁNKY
+   Zvětšujeme text, nastavujeme font a barvy.*/
 body {
     font-family: "Poppins", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    font-size: 18px; /* zvětšený globální text pro celou stránku */
 }
 
-/* Navigace */
+/* NAVIGACE – ZAROVNÁNÍ NA STŘED + FLEXBOX
+   display: flex → aktivuje flexibilní uspořádání prvků
+   justify-content: center → prvky jsou uprostřed horizontálně
+   align-items: center → zarovnání na střed vertikálně*/
 nav {
     display: flex;
-    justify-content: space-between;
+    justify-content: center; /* menu bude přesně na středu */
     align-items: center;
     background: var(--accent);
-    padding: 12px 25px;
+    padding: 12px 25px; /* vnitřní odsazení – prostor uvnitř prvku */
     box-shadow: 0 2px 7px #00000030;
 }
 
+.nav {
+    background: var(--accent);
+    box-shadow: 0 3px 10px #00000030;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  .logo {
+    color: white;
+    font-weight: 700;
+    font-size: 26px;
+  }
+
+/* UL v navigaci – horizontální řazení, mezery mezi položkami
+   gap = moderní způsob mezery mezi položkami ve flexboxu*/
 nav ul {
     display: flex;
-    list-style: none;
-    gap: 18px;
+    list-style: none; /* odstranění puntíků */
+    gap: 18px;        /* mezera mezi položkami */
+    justify-content: center;
+    width: 100%;      /* zajistí centrování seznamu */
 }
 
+/* Odkazy v menu */
 nav a {
     color: white;
     font-weight: bold;
@@ -56,12 +94,13 @@ nav a:hover {
     opacity: 0.7;
 }
 
+/* Tlačítko pro přepnutí režimu */
 #themeToggle {
     background: var(--accent);
     color: white;
     border: none;
-    padding: 8px 12px;
-    border-radius: 10px;
+    padding: 8px 12px; /* vnitřní odsazení */
+    border-radius: 10px; /* zaoblení rohů */
     cursor: pointer;
     font-size: 18px;
     transition: 0.25s ease;
@@ -69,21 +108,24 @@ nav a:hover {
 
 #themeToggle:hover {
     background: var(--accent-dark);
-    transform: scale(1.12);
+    transform: scale(1.12); /* zvětší o 12% */
 }
 
-/* Sekce */
+/* SEKCE – ODSTUPY A MAX ŠÍŘKA OBSAHU
+   padding: vnitřní mezera sekce
+   margin: auto → zarovnání uprostřed*/
 .section {
     padding: 60px 20px;
     max-width: 900px;
     margin: auto;
 }
 
+/* Nadpisy sekcí */
 .section h1, .section h2 {
     color: var(--accent-dark);
     text-align: center;
     margin-bottom: 15px;
-    font-size: 32px;
+    font-size: 38px; /* zvětšené nadpisy */
 }
 
 #intro p, .about-text {
@@ -92,14 +134,17 @@ nav a:hover {
     margin: auto;
 }
 
-/* O mně */
+/* PROFILOVÁ FOTKA – ZVĚTŠENÍ
+   width = šířka obrázku
+   margin: auto → vycentrování*/
 .profile-img {
-    width: 220px;
+    width: 260px;
     display: block;
     margin: 20px auto;
     border-radius: 10px;
 }
 
+/* Tlačítko "Zobrazit více" */
 #showMoreBtn {
     display: block;
     margin: 25px auto;
@@ -118,14 +163,18 @@ nav a:hover {
     transform: scale(1.07);
 }
 
-/* Portfolio */
+/* PORTFOLIO – GRID LAYOUT
+   Grid automaticky rozmístí karty do sloupců podle šířky okna.
+   Auto-fit → automaticky přizpůsobí počet sloupců.
+   minmax(300px, 1fr) → min 300px, max flexibilně.*/
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 35px;
+    gap: 35px; /* mezera mezi kartami */
     margin-top: 50px;
 }
 
+/* Karta portfolia */
 .portfolio-item {
     background: #fff;
     border-radius: 20px;
@@ -133,32 +182,34 @@ nav a:hover {
     box-shadow: 0 4px 18px rgba(0,0,0,0.12);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    display: flex;
+    display: flex;            /* umožňuje rozložit obsah svisle */
     flex-direction: column;
     align-items: center;
-    height: 360px; /* jednotná výška karty */
+    height: 400px;            /* jednotná výška karet */
 }
 
 .portfolio-item:hover {
-    transform: translateY(-6px);
+    transform: translateY(-6px); /* jemné nadzvednutí */
     box-shadow: 0 6px 25px rgba(0,0,0,0.2);
 }
 
+/* Obrázek v kartě */
 .portfolio-img-wrapper {
     width: 100%;
-    height: 220px;
+    height: 250px; /* větší obrázek v kartě */
     overflow: hidden;
 }
 
 .portfolio-img-wrapper img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* obrázek se ořízne tak, aby vyplnil prostor */
     display: block;
 }
 
+/* Obsah karty */
 .portfolio-content {
-    flex: 1;
+    flex: 1; /* zaplní zbývající výšku */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -168,16 +219,16 @@ nav a:hover {
 
 .portfolio-content h3 {
     color: #d63384;
-    font-size: 22px;
+    font-size: 24px;
     margin-bottom: 10px;
 }
 
 .portfolio-content p {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
 }
 
-/* Filtr */
+/* Vyhledávací input */
 #filterInput {
     display: block;
     margin: 15px auto 30px;
@@ -187,7 +238,7 @@ nav a:hover {
     border: 1px solid #aaa;
 }
 
-/* Kontaktní formulář */
+/* KONTAKTNÍ FORMULÁŘ*/
 #contactForm {
     background: var(--box-bg);
     padding: 25px;
@@ -205,10 +256,10 @@ nav a:hover {
 #contactForm input,
 #contactForm textarea {
     width: 100%;
-    padding: 10px;
+    padding: 10px; /* vnitřní odsazení polí */
     border-radius: 8px;
-    border: 1px solid #bbb;
-    margin-bottom: 12px;
+    border: 1px solid #bbb; /* rámeček objektu (border) */
+    margin-bottom: 12px;    /* mezera mezi prvky */
 }
 
 #contactForm button {
@@ -235,7 +286,7 @@ nav a:hover {
     color: var(--accent-dark);
 }
 
-/* Skryté elementy */
+/* Skryté prvky */
 .hidden {
     display: none;
 }
@@ -245,6 +296,7 @@ nav a:hover {
     opacity: 0;
     transform: translateY(25px);
 }
+
 .show {
     opacity: 1;
     transform: translateY(0);
@@ -259,16 +311,17 @@ nav a:hover {
     padding: 12px 14px;
     border-radius: 50%;
     display: none;
-    background: var(--accent);
+    background: #ff7ec9;
     color: white;
     border: none;
     cursor: pointer;
 }
+
 #toTop:hover {
     background: var(--accent-dark);
 }
 
-/* Lightbox */
+/* Lightbox – zvětšený obrázek nad stránkou */
 #lightbox {
     display: none;
     position: fixed;
@@ -289,6 +342,7 @@ nav a:hover {
     box-shadow: 0 0 25px rgba(0,0,0,0.4);
 }
 
+/* Spodní část stránky */
 footer {
     background-color: #ff4fa3;
     color: white;
