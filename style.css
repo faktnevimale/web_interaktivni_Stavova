@@ -39,16 +39,7 @@ body {
    display: flex → aktivuje flexibilní uspořádání prvků
    justify-content: center → prvky jsou uprostřed horizontálně
    align-items: center → zarovnání na střed vertikálně*/
-nav {
-    display: flex;
-    justify-content: center; /* menu bude přesně na středu */
-    align-items: center;
-    background: var(--accent);
-    padding: 12px 25px; /* vnitřní odsazení – prostor uvnitř prvku */
-    box-shadow: 0 2px 7px #00000030;
-}
-
-.nav {
+   .nav {
     background: var(--accent);
     box-shadow: 0 3px 10px #00000030;
     position: sticky;
@@ -61,7 +52,6 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 12px 25px;
-    max-width: 1200px;
     margin: auto;
   }
   
@@ -70,46 +60,37 @@ nav {
     font-weight: 700;
     font-size: 26px;
   }
-
-/* UL v navigaci – horizontální řazení, mezery mezi položkami
-   gap = moderní způsob mezery mezi položkami ve flexboxu*/
-nav ul {
+  
+  .menu {
+    list-style: none;
     display: flex;
-    list-style: none; /* odstranění puntíků */
-    gap: 18px;        /* mezera mezi položkami */
-    justify-content: center;
-    width: 100%;      /* zajistí centrování seznamu */
-}
-
-/* Odkazy v menu */
-nav a {
+    gap: 20px;
+  }
+  
+  .menu a {
     color: white;
-    font-weight: bold;
     text-decoration: none;
-    letter-spacing: 0.5px;
-    transition: opacity 0.3s;
-}
-
-nav a:hover {
-    opacity: 0.7;
-}
-
-/* Tlačítko pro přepnutí režimu */
-#themeToggle {
-    background: var(--accent);
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  
+  .menu a:hover {
+    opacity: 0.75;
+  }
+  
+  .theme-btn {
+    background: var(--accent-dark);
     color: white;
     border: none;
-    padding: 8px 12px; /* vnitřní odsazení */
-    border-radius: 10px; /* zaoblení rohů */
+    padding: 8px 8px;
+    border-radius: 30px;
     cursor: pointer;
-    font-size: 18px;
-    transition: 0.25s ease;
-}
-
-#themeToggle:hover {
-    background: var(--accent-dark);
-    transform: scale(1.12); /* zvětší o 12% */
-}
+    transition: 0.3s;
+  }
+  
+  .theme-btn:hover {
+    transform: scale(1.08);
+  }
 
 /* SEKCE – ODSTUPY A MAX ŠÍŘKA OBSAHU
    padding: vnitřní mezera sekce
